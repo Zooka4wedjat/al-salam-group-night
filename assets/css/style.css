@@ -1460,3 +1460,8 @@ html[data-theme="dark"] .order-close:hover,
 html[data-theme="dark"] .order-close:focus-visible,
 html[data-theme="dark"] .order-nav,
 html[data-theme="dark"] .order-zoom { color: var(--silver-3); }
+
+/* Secondary action label and the video play icon: silver, the same value as links.
+   Only the lettering and icon colour changes; fill, border, size, shape and position stay. */
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .video-play { color: var(--silver-3); }
