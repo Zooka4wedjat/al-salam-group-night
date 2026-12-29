@@ -1405,3 +1405,58 @@ html[data-theme="dark"] .order-zoom {
   background: rgb(18 26 42 / .9); border-color: rgb(255 255 255 / .18); color: var(--ink);
 }
 html[data-theme="dark"] .drawer-nav ul a.is-active { background: rgb(var(--glass-rgb) / .55); }
+
+/* ==========================================================================
+   Night mode: the blue lettering becomes a silver scale.
+   Text colour only — no background, button, border or layout value changes.
+   Light mode is untouched; every rule below is scoped to html[data-theme="dark"].
+   ========================================================================== */
+html[data-theme="dark"] {
+  --silver-1: #F2F5F9;   /* headings, section names, big values */
+  --silver-2: #D6DEE9;   /* body emphasis, names, prices, references */
+  --silver-3: #B5C1D2;   /* secondary text, links, nav states, icon strokes */
+}
+/* 1 — headings */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] .drawer-title,
+html[data-theme="dark"] .hero-line,
+html[data-theme="dark"] .hero-line span:last-child,
+html[data-theme="dark"] .card-body strong,
+html[data-theme="dark"] .stats-card h3,
+html[data-theme="dark"] .stats strong,
+html[data-theme="dark"] .cta-in h2,
+html[data-theme="dark"] .page-head h1,
+html[data-theme="dark"] .journey-step strong,
+html[data-theme="dark"] .mini-panel strong,
+html[data-theme="dark"] .careers-hero-copy h1,
+html[data-theme="dark"] .apply-card h3,
+html[data-theme="dark"] .gov-name,
+html[data-theme="dark"] .footer-col h2,
+html[data-theme="dark"] .about-tagline,
+html[data-theme="dark"] .fact-cards strong,
+html[data-theme="dark"] .closing-line,
+html[data-theme="dark"] .order-title,
+html[data-theme="dark"] .order-done-title { color: var(--silver-1); }
+/* 2 — body and values */
+html[data-theme="dark"] .value strong,
+html[data-theme="dark"] .contact-card strong,
+html[data-theme="dark"] .product-name,
+html[data-theme="dark"] .price-now,
+html[data-theme="dark"] .career-path,
+html[data-theme="dark"] .gallery-range,
+html[data-theme="dark"] .order-product-name,
+html[data-theme="dark"] .order-ref strong,
+html[data-theme="dark"] .order-done-mark { color: var(--silver-2); }
+/* 3 — links, nav states, icon strokes */
+html[data-theme="dark"] .icon-btn:hover,
+html[data-theme="dark"] .drawer-nav ul a:hover,
+html[data-theme="dark"] .drawer-nav ul a.is-active,
+html[data-theme="dark"] .main-nav ul a:hover,
+html[data-theme="dark"] .main-nav ul a.is-active,
+html[data-theme="dark"] .link-more:hover,
+html[data-theme="dark"] .order-close:hover,
+html[data-theme="dark"] .order-close:focus-visible,
+html[data-theme="dark"] .order-nav,
+html[data-theme="dark"] .order-zoom { color: var(--silver-3); }
