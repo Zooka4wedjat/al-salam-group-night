@@ -279,6 +279,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (min-width: 1024px) {
   .brand-logo { width: 60px; }
+  html[data-theme="dark"] .brand-logo.logo-dark { width: 58px; }
   .menu-btn, .drawer, .drawer-scrim { display: none; }
   .header-in { min-height: 74px; gap: 1.4rem; }
   .main-nav { display: flex; align-items: center; }
@@ -959,6 +960,16 @@ a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); b
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 
+
+/* Night logo: the silver mark on the night background — no plate, no tile.
+   Light mode keeps the original dark-blue logo untouched. */
+.logo-dark { display: none; }
+html[data-theme="dark"] .logo-dark { display: block; }
+html[data-theme="dark"] .logo-light { display: none; }
+html[data-theme="dark"] .brand-logo.logo-dark { width: 50px; }
+html[data-theme="dark"] .brand-foot .logo-dark { width: 132px; }
+html[data-theme="dark"] .drawer-logo { width: 46px; height: auto; flex: 0 0 auto; }
+
 @media print {
   .site-header, .drawer, .drawer-scrim, .search-panel, .cta-strip, .site-footer,
   .hero-cta, .skip-link, .hero-geo, .page-head::after, .page-head::before { display: none !important; }
@@ -1335,20 +1346,13 @@ html[data-theme="dark"] .chip.is-active {
 html[data-theme="dark"] .skip-link { background: #25539a; color: #fff; }
 
 /* The original logo files on a light plate, so they read on a dark page */
-html[data-theme="dark"] .brand {
-  background: #f4f1ea; border-radius: 12px; padding: 3px 5px;
-  box-shadow: 0 1px 2px rgb(0 0 0 / .4);
-}
-html[data-theme="dark"] .brand-foot {
-  background: #f4f1ea; border-radius: 14px; padding: 8px 10px; display: inline-flex;
-}
-html[data-theme="dark"] .hero-logo {
-  background: #f4f1ea; border-radius: 24px; padding: 14px;
-  box-shadow: 0 18px 50px rgb(0 0 0 / .45);
-}
+html[data-theme="dark"] .brand { background: none; border-radius: 0; padding: 0; box-shadow: none; }
+html[data-theme="dark"] .brand-foot { background: none; border-radius: 0; padding: 0; display: inline-flex; box-shadow: none; }
+html[data-theme="dark"] .hero-logo { background: none; border-radius: 0; padding: 0;
+  filter: drop-shadow(0 20px 44px rgb(0 0 0 / .55)) drop-shadow(0 3px 6px rgb(0 0 0 / .35)); }
 
 /* The hero artwork is drawn in light tones; soften it so it sits under a night sky */
-html[data-theme="dark"] .hero-geo { opacity: .16; }
+html[data-theme="dark"] .hero-geo { opacity: .07; }
 html[data-theme="dark"] .hero { background: radial-gradient(120% 90% at 80% -10%, #16233a 0%, var(--platinum) 62%); }
 
 /* Photos keep their own colours: never filter or dim product images */
