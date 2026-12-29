@@ -1233,11 +1233,11 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   scrollbar-width: thin;
 }
 .order-thumb {
-  flex: 0 0 auto; width: 46px; height: 58px; padding: 0; overflow: hidden;
+  flex: 0 0 auto; width: 72px; height: 52px; padding: 0; overflow: hidden;
   border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-2);
   cursor: pointer;
 }
-.order-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.order-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .order-thumb.is-active { border-color: var(--blue); box-shadow: 0 0 0 2px rgb(var(--blue-rgb) / .18); }
 .order-nav[hidden], .order-thumb[hidden], .order-thumbs[hidden] { display: none; }
 
@@ -1279,7 +1279,7 @@ html[dir="rtl"] .order-lightbox-nav.is-prev svg,
 html[dir="rtl"] .order-lightbox-nav.is-next svg { transform: scaleX(-1); }
 @media (min-width: 620px) {
   .order-image { height: 34vh; max-height: 330px; }
-  .order-thumb { width: 54px; height: 68px; }
+  .order-thumb { width: 80px; height: 58px; }
 }
 
 /* ==========================================================================
@@ -1465,3 +1465,9 @@ html[data-theme="dark"] .order-zoom { color: var(--silver-3); }
    Only the lettering and icon colour changes; fill, border, size, shape and position stay. */
 html[data-theme="dark"] .btn-secondary,
 html[data-theme="dark"] .video-play { color: var(--silver-3); }
+
+/* Order gallery in night mode: the selected thumbnail follows the silver, not the old blue */
+html[data-theme="dark"] .order-thumb.is-active {
+  border-color: var(--silver-3);
+  box-shadow: 0 0 0 2px rgb(var(--silver-rgb) / .4);
+}
